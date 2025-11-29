@@ -1,59 +1,289 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistem Inventori Barang
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi manajemen inventori barang berbasis Laravel dengan AdminLTE dan SweetAlert.
 
-## About Laravel
+## Persyaratan Sistem
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- PHP >= 8.2
+- Composer
+- Node.js & NPM
+- MySQL/MariaDB atau database lain yang didukung Laravel
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Instalasi
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 1. Clone Repository
 
-## Learning Laravel
+```bash
+git clone <repository-url>
+cd inventori-barang
+```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### 2. Install Dependencies PHP
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```bash
+composer install
+```
 
-## Laravel Sponsors
+### 3. Install Dependencies JavaScript
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```bash
+npm install
+```
 
-### Premium Partners
+### 4. Konfigurasi Environment
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Salin file `.env.example` menjadi `.env`:
 
-## Contributing
+```bash
+cp .env.example .env
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Generate application key:
 
-## Code of Conduct
+```bash
+php artisan key:generate
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 5. Konfigurasi Database
 
-## Security Vulnerabilities
+Edit file `.env` dan sesuaikan konfigurasi database:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=inventori_barang
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-## License
+### 6. Migrasi Database
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Jalankan migrasi untuk membuat tabel-tabel database:
+
+```bash
+php artisan migrate
+```
+
+Jika ingin menjalankan seeder (opsional):
+
+```bash
+php artisan db:seed
+```
+
+### 7. Build Assets
+
+Compile assets frontend:
+
+```bash
+npm run build
+```
+
+Atau untuk development dengan hot reload:
+
+```bash
+npm run dev
+```
+
+### 8. Jalankan Aplikasi
+
+```bash
+php artisan serve
+```
+
+Aplikasi akan berjalan di `http://localhost:8000`
+
+## Package yang Digunakan
+
+### AdminLTE (jeroennoten/laravel-adminlte)
+
+AdminLTE adalah template admin dashboard yang sudah terintegrasi dengan Laravel.
+
+**Versi:** ^3.15
+
+**Instalasi:**
+
+```bash
+composer require jeroennoten/laravel-adminlte
+```
+
+**Publish assets dan konfigurasi:**
+
+```bash
+php artisan adminlte:install
+```
+
+**Publish file konfigurasi:**
+
+```bash
+php artisan vendor:publish --provider="JeroenNoten\LaravelAdminLte\AdminLteServiceProvider" --tag=config
+```
+
+**Publish views (opsional):**
+
+```bash
+php artisan vendor:publish --provider="JeroenNoten\LaravelAdminLte\AdminLteServiceProvider" --tag=views
+```
+
+**Dokumentasi:** https://github.com/jeroennoten/Laravel-AdminLTE
+
+### SweetAlert (realrashid/sweet-alert)
+
+SweetAlert adalah library untuk membuat alert/notifikasi yang cantik dan interaktif.
+
+**Versi:** ^7.3
+
+**Instalasi:**
+
+```bash
+composer require realrashid/sweet-alert
+```
+
+**Publish konfigurasi:**
+
+```bash
+php artisan vendor:publish --provider="RealRashid\SweetAlert\SweetAlertServiceProvider"
+```
+
+**Penggunaan di Controller:**
+
+```php
+use RealRashid\SweetAlert\Facades\Alert;
+
+// Success alert
+Alert::success('Berhasil', 'Data berhasil disimpan');
+
+// Error alert
+Alert::error('Gagal', 'Terjadi kesalahan');
+
+// Warning alert
+Alert::warning('Peringatan', 'Perhatian!');
+
+// Info alert
+Alert::info('Informasi', 'Data telah diperbarui');
+
+// Konfirmasi sebelum hapus
+Alert::question('Hapus Data?', 'Data akan dihapus permanen');
+```
+
+**Penggunaan di Blade:**
+
+```blade
+@include('sweetalert::alert')
+```
+
+Atau menggunakan helper:
+
+```blade
+{!! sweetalert() !!}
+```
+
+**Dokumentasi:** https://github.com/realrashid/sweet-alert
+
+## Instalasi Cepat (One Command)
+
+Jika sudah setup composer.json dengan script, jalankan:
+
+```bash
+composer setup
+```
+
+Script ini akan otomatis menjalankan:
+- `composer install`
+- Copy `.env.example` ke `.env`
+- `php artisan key:generate`
+- `php artisan migrate`
+- `npm install`
+- `npm run build`
+
+## Development
+
+Untuk menjalankan development server dengan hot reload:
+
+```bash
+composer dev
+```
+
+Atau manual:
+
+```bash
+# Terminal 1 - Laravel Server
+php artisan serve
+
+# Terminal 2 - Vite Dev Server
+npm run dev
+
+# Terminal 3 - Queue Worker (jika menggunakan queue)
+php artisan queue:listen
+```
+
+## Testing
+
+Jalankan test:
+
+```bash
+composer test
+```
+
+Atau:
+
+```bash
+php artisan test
+```
+
+## Struktur Project
+
+```
+inventori-barang/
+├── app/
+│   ├── Http/
+│   │   └── Controllers/
+│   └── Models/
+├── config/
+│   └── adminlte.php          # Konfigurasi AdminLTE
+├── database/
+│   ├── migrations/
+│   └── seeders/
+├── resources/
+│   ├── views/
+│   │   ├── layouts/          # Layout AdminLTE
+│   │   └── ...
+│   └── js/
+├── routes/
+│   └── web.php
+└── public/
+```
+
+## Troubleshooting
+
+### Error: Class not found
+
+```bash
+composer dump-autoload
+```
+
+### Assets tidak muncul
+
+```bash
+php artisan adminlte:install --force
+npm run build
+```
+
+### Permission denied
+
+```bash
+chmod -R 775 storage bootstrap/cache
+```
+
+### Clear cache
+
+```bash
+php artisan config:clear
+php artisan cache:clear
+php artisan view:clear
+php artisan route:clear
+```
+
+## Lisensi
+
+MIT License
