@@ -63,7 +63,7 @@ return [
     |
     */
 
-    'logo' => '<b>Inventori</b>Barang',
+    'logo' => '<b>Inventori</b>',
     'logo_img' => 'vendor/adminlte/dist/img/AdminLTELogo.png',
     'logo_img_class' => 'brand-image img-circle elevation-3',
     'logo_img_xl' => null,
@@ -317,13 +317,13 @@ return [
         // ],
         ['header' => 'MASTER DATA'],
         [
-            'text' => 'Data Barang',
-            'url' => 'master/barang',
-            'icon' => 'far fa-fw fa-file',
+            'text' => 'Data Users',
+            'route' => 'users.index',
+            'icon' => 'far fa-user',
         ],
          [
-            'text' => 'Data Stok',
-            'url' => 'master/barang',
+            'text' => 'Data Barang',
+            'url' => 'barangs/index',
             'icon' => 'fas fa-solid fa-arrow-trend-up',
         ],
         [
