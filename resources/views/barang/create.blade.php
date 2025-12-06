@@ -1,9 +1,9 @@
 @extends('adminlte::page')
 
-@section('title', 'Tambah Data Users')
+@section('title', 'Tambah Data Barang')
 
 @section('content_header')
-    <h1 class="m-0 text-dark">Data Pengguna</h1>
+    <h1 class="m-0 text-dark">Data Barang</h1>
 @stop
 
 @section('content')
@@ -11,25 +11,30 @@
         <div class="col-12">
             <div class="card">
                 <div class="card-header">
-                    <h3>Tambah Data Users</h3>
+                    <h3>Tambah Data Barang</h3>
                 </div>
 
                 <div class="card-body">
-                    <form action="{{ route('users.store') }}" method="POST">
+                    <form action="{{ route('barang.store') }}" method="POST">
                         @csrf
                         <div class="form-group">
-                            <label for="name">Nama Lengkap</label>
-                            <input type="text" name="nama_lengkap" id="name" class="form-control" required>
+                            <label for="nama_barang">Nama Barang</label>
+                            <input type="text" name="nama_barang" id="nama_barang" class="form-control" required>
                         </div>
                         <div class="form-group">
-                            <label for="email">Email</label>
-                            <input type="email" name="email" id="email" class="form-control" required>
+                            <label for="merk">Merk</label>
+                            <input type="text" name="merk" id="merk" class="form-control" required>
                         </div>
                         <div class="form-group">
-                            <label for="password">Password</label>
-                            <input type="password" name="password" id="password" class="form-control" required>
+                            <label for="tipe">Tipe</label>
+                            <input type="text" name="tipe" id="tipe" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="satuan">Satuan</label>
+                            <input type="number" name="satuan" id="satuan" class="form-control" required>
                         </div>
                         <button type="submit" class="btn btn-primary">Simpan</button>
+                        <a href="{{ route('barang.index') }}" class="btn btn-danger">Batal</a>
                     </form>
 
                 </div>

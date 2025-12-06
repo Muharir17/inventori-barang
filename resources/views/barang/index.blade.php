@@ -1,9 +1,11 @@
 @extends('adminlte::page')
 
-@section('title', 'Users')
+@section('title', 'Barang')
+
+@section('plugins.Datatables', true)
 
 @section('content_header')
-    <h1 class="m-0 text-dark">Data Pengguna</h1>
+    <h1 class="m-0 text-dark">Data Barang</h1>
 @stop
 
 @section('content')
@@ -11,37 +13,24 @@
         <div class="col-12">
             <div class="card">
                 <div class="card-header">
-                    <a href="{{ route('users.create') }}" class="btn btn-md btn-primary float-right">Tambah Baru</a>
+                    <a href="{{ route('barang.create') }}" class="btn btn-md btn-primary float-right">Tambah Baru</a>
                 </div>
 
                 <div class="card-body">
                     <table class="table table-bordered table-striped">
-                        <tr>
-                            <th>NO</th>
-                            <th>Nama Lengkap</th>
-                            <th>Email</th>
-                            <th>Aksi</th>
-                        </tr>
-
-                        @php
-                            $no = 1;
-                        @endphp
-
-                        @foreach ($users as $user)
-                        <tr>
-                            <td>{{ $no++ }}</td> 
-                            <td>{{ $user->name }}</td>
-                            <td>{{ $user->email }}</td>
-                            <td>
-                                <form action="{{ route('users.destroy', $user->id) }}" method="POST">
-                                    @csrf
-                                    @method('DELETE')
-                                    <a href="{{ route('users.edit', $user->id) }}" class="btn btn-md btn-warning">Edit</a>
-                                    <button type="submit" class="btn btn-md btn-danger" onclick="return confirm('Yakin ingin menghapus data ini?')">Hapus</button>
-                                </form>
-                            </td>
-                        </tr>
-                        @endforeach
+                        <thead>
+                            <tr>
+                                <th>NO</th>
+                                <th>Nama Barang</th>
+                                <th>Merk</th>
+                                <th>Tipe</th>
+                                <th>Satuan</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                        </tbody>
                     </table>
 
                 </div>
@@ -49,3 +38,26 @@
         </div>
     </div>
 @stop
+
+@push('js')
+    <script>
+        $(function() {
+            var table = $('.table').DataTable({
+                processing: true,
+                serverSide: true,
+                ajax: {
+                    url: "{{ route('get.barang') }}",
+                    type: 'GET'
+                },
+                columns: [
+                    {data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false},
+                    {data: 'nama_barang', name: 'nama_barang'},
+                    {data: 'merk', name: 'merk'},
+                    {data: 'tipe', name: 'tipe'},
+                    {data: 'satuan', name: 'satuan'},
+                    {data: 'action', name: 'action', orderable: false, searchable: false}
+                ]
+            });
+        });
+    </script>
+@endpush

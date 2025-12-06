@@ -323,7 +323,7 @@ return [
         ],
          [
             'text' => 'Data Barang',
-            'url' => 'barangs/index',
+            'route' => 'barang.index',
             'icon' => 'fas fa-solid fa-arrow-trend-up',
         ],
         [
