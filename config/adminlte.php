@@ -324,7 +324,17 @@ return [
          [
             'text' => 'Data Barang',
             'route' => 'barang.index',
-            'icon' => 'fas fa-solid fa-arrow-trend-up',
+            'icon' => 'fas fa-boxes',
+        ],
+        [
+            'text' => 'Data Pemasok',
+            'route' => 'pemasok.index',
+            'icon' => 'fas fa-boxes',
+        ],
+        [
+            'text' => 'Data Barang Masuk',
+            'route' => 'barang-masuk.index',
+            'icon' => 'fas fa-boxes',
         ],
         [
             'text' => 'pages',
